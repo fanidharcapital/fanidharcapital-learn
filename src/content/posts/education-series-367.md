@@ -12,7 +12,6 @@ tags:
   - etfs
   - mutual-funds
   - execution
-ogImage: "/images/lessons/lesson-367.png"
 ---
 
 ![Educational Series #367: Equities & Derivatives vs. Mutual Funds & Index ETFs — DIY Execution vs. Pooled Structures](/images/lessons/lesson-367.png)
