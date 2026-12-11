@@ -11,7 +11,6 @@ tags:
   - asset-allocation
   - personal-finance
   - risk-management
-ogImage: "/images/lessons/lesson-366.png"
 ---
 
 ![Educational Series #366: Stock Market & F&O vs. Bank Deposits, Post Office Schemes, EPF & PPF](/images/lessons/lesson-366.png)
