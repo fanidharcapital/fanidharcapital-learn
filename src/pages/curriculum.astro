@@ -29,6 +29,11 @@ function getLessonNumber(post: any): number {
 
 const posts = await getCollection("posts", ({ data }) => !data.draft);
 
+const bonusLessonCount = posts.filter((p) => {
+  const n = getLessonNumber(p);
+  return n >= 366 && n <= 375;
+}).length;
+
 const learningPath = [
   { week: 1, number: 1, min: 1, max: 30, title: "Market foundations", detail: "Shares, indices, market participants, and order types." },
   { week: 2, number: 2, min: 31, max: 60, title: "Exchanges & operations", detail: "Trading sessions, clearing, settlement, and market infrastructure." },
@@ -45,23 +50,23 @@ const learningPath = [
 ];
 ---
 
-<Layout title={`12-Week Learning Curriculum | ${SITE.site.title}`}>
+<Layout title={`Learning Curriculum | ${SITE.site.title}`}>
   <Header />
   <main id="main-content" class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
     <section class="rounded-3xl border-2 border-[#10201a] bg-[#0c3024] px-6 py-10 text-[#f8f3e8] shadow-[0_4px_0_#10201a] sm:px-10 sm:py-14">
-      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#d8bd7b]">Shree Fanidhar Capital · 12-Week Track</p>
-      <h1 class="max-w-3xl text-3xl font-semibold leading-tight sm:text-5xl">The 12-week learning curriculum</h1>
-      <p class="mt-4 max-w-2xl text-sm leading-6 text-[#e5ece7] sm:text-base">One module per week across 12 weeks—covering Indian markets, analysis, derivatives, and risk management—followed by the final certification quiz in Week 13.</p>
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#d8bd7b]">Shree Fanidhar Capital · 375-Lesson Track</p>
+      <h1 class="max-w-3xl text-3xl font-semibold leading-tight sm:text-5xl">The complete learning curriculum</h1>
+      <p class="mt-4 max-w-2xl text-sm leading-6 text-[#e5ece7] sm:text-base">Twelve core modules covering Indian markets, analysis, derivatives, and risk management—followed by the final certification quiz in Week 13 and the Bonus Asset Allocation & Execution module in Week 14.</p>
       <a href="#roadmap" class="mt-7 inline-flex min-h-11 items-center rounded-full bg-[#d8bd7b] px-5 py-3 text-sm font-semibold text-[#173426]">
-        Explore 12 weeks + Final Quiz <span aria-hidden="true" class="ml-2">↓</span>
+        Explore 12 Modules + Quiz & Bonus <span aria-hidden="true" class="ml-2">↓</span>
       </a>
     </section>
 
     <section id="roadmap" class="scroll-mt-24 py-12 sm:py-16">
       <div class="mb-7 max-w-2xl">
-        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">12-week roadmap · 1 module per week</p>
-        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Learn week by week</h2>
-        <p class="mt-3 text-sm leading-6 text-muted-foreground">Module 01 is for Week 01, Module 02 is for Week 02, through Module 12 for Week 12—followed by the 20-question final quiz in Week 13.</p>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">14-module roadmap · 375 lessons</p>
+        <h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Learn module by module</h2>
+        <p class="mt-3 text-sm leading-6 text-muted-foreground">Modules 01 through 12 build core market mastery, followed by the 20-question final quiz in Module 13 and Bonus Module 14 on asset allocation, taxation, and live execution.</p>
       </div>
 
       <ol class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -120,6 +125,33 @@ const learningPath = [
             </p>
             <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#d8bd7b]">
               Start final quiz <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">↗</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="scroll-mt-24">
+          <a
+            href="/modules/module-14/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex h-full w-full flex-col rounded-2xl border-2 border-[#10201a] bg-[#f5f0e4] p-5 text-left text-[#10201a] shadow-[0_3px_0_#10201a] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_5px_0_#10201a] focus:outline-none focus:ring-2 focus:ring-accent"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-[#8c6212]">
+                Week 14 · Bonus Module 14
+              </span>
+              <span class="rounded-full border border-[#10201a]/25 bg-white px-3 py-1 text-xs font-medium text-[#23382d]">
+                Bonus · {bonusLessonCount} {bonusLessonCount === 1 ? "lesson" : "lessons"}
+              </span>
+            </div>
+            <h3 class="mt-4 text-lg font-semibold text-[#10201a] group-hover:text-accent">
+              Tax, Buckets & Execution
+            </h3>
+            <p class="mt-2 text-sm leading-6 text-[#3b4d43]">
+              Asset class comparisons, Indian tax and inflation reality, multi-bucket capital allocation, hedging, payoff engineering, and live trade audits (#366–#375).
+            </p>
+            <span class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#8c6212]">
+              Explore bonus module <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">↗</span>
             </span>
           </a>
         </li>
